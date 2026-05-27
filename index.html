@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMAKARI Consulting Firm</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-pale: #F5E9C8;
+  --navy: #0D1B2A;
+  --navy-mid: #1A2E42;
+  --navy-light: #243B55;
+  --white: #FFFFFF;
+  --off-white: #F9F6F0;
+  --text-light: rgba(255,255,255,0.7);
+  --text-muted: rgba(255,255,255,0.45);
+  --shadow: 0 8px 40px rgba(0,0,0,0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* African geometric pattern overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: 
+    repeating-linear-gradient(60deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px),
+    repeating-linear-gradient(-60deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px);
+  pointer-events: none; z-index: 0;
+}
+
+/* ---- NAV ---- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%;
+  height: 76px;
+  background: rgba(13,27,42,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 44px; height: 44px;
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  position: relative;
+}
+.logo-mark::after {
+  content: '';
+  position: absolute; top: 3px; left: 3px; right: -3px; bottom: -3px;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+.logo-text-wrap { line-height: 1; }
+.logo-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.15em;
+  display: block;
+}
+.logo-sub {
+  font-size: 0.62rem; font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: transparent !important;
+  border: 1px solid var(--gold) !important;
+  color: var(--gold) !important;
+  padding: 9px 24px;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  transition: all 0.25s !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; }
+
+/* ---- HERO ---- */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 6% 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(26,46,66,0.8) 0%, transparent 60%),
+    linear-gradient(135deg, var(--navy) 0%, #112030 100%);
+}
+/* African Kente-inspired decorative strip */
+.hero-stripe {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--gold) 0px, var(--gold) 20px,
+    var(--navy-mid) 20px, var(--navy-mid) 28px,
+    #8B0000 28px, #8B0000 48px,
+    var(--navy-mid) 48px, var(--navy-mid) 56px
+  );
+}
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.7s ease both;
+}
+.eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+.eyebrow-text {
+  font-size: 0.75rem; font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 28px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero h1 strong {
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+}
+.hero p {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  line-height: 1.75;
+  max-width: 520px;
+  margin-bottom: 52px;
+  font-weight: 300;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-actions {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 16px 36px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.3); }
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 16px 36px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Hero right — decorative */
+.hero-visual {
+  position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+  z-index: 1;
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+.hero-card-stack { position: relative; width: 340px; }
+.stat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 28px 32px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s;
+}
+.stat-card:hover { transform: translateX(-6px); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label { font-size: 0.78rem; color: var(--text-light); letter-spacing: 0.08em; text-transform: uppercase; }
+.gold-accent-box {
+  position: absolute; top: -20px; right: -20px;
+  width: 80px; height: 80px;
+  border: 2px solid var(--gold);
+  opacity: 0.2;
+}
+
+/* ---- SECTION BASE ---- */
+section { position: relative; z-index: 1; }
+.section-pad { padding: 100px 6%; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.section-tag .tag-line { width: 32px; height: 1px; background: var(--gold); }
+.section-tag span {
+  font-size: 0.72rem; font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.section-title strong { font-weight: 700; color: var(--gold); }
+
+/* ---- ABOUT ---- */
+.about { background: var(--navy-mid); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.about-text p {
+  color: var(--text-light);
+  font-size: 0.98rem; line-height: 1.85;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+.about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+.pillar {
+  border-left: 2px solid var(--gold);
+  padding: 16px 20px;
+  background: rgba(201,168,76,0.04);
+}
+.pillar h4 { font-size: 0.85rem; font-weight: 600; color: var(--gold); margin-bottom: 6px; letter-spacing: 0.05em; }
+.pillar p { font-size: 0.8rem; color: var(--text-light); line-height: 1.55; }
+.about-visual {
+  position: relative;
+}
+.about-quote-box {
+  background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 48px 40px;
+  position: relative;
+}
+.about-quote-box::before {
+  content: '"';
+  position: absolute; top: 16px; left: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem; line-height: 1;
+  color: rgba(201,168,76,0.1);
+}
+.about-quote-box blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 300;
+  color: var(--white);
+  line-height: 1.55;
+  font-style: italic;
+  position: relative; z-index: 1;
+  margin-bottom: 20px;
+}
+.about-quote-box cite { font-size: 0.78rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; }
+.african-pattern {
+  position: absolute; bottom: -24px; right: -24px;
+  width: 100px; height: 100px;
+  display: grid; grid-template-columns: repeat(5,1fr); gap: 2px;
+}
+.pattern-dot {
+  width: 100%; aspect-ratio: 1;
+  background: var(--gold);
+  opacity: 0.15;
+}
+.pattern-dot:nth-child(2n) { opacity: 0.05; }
+.pattern-dot:nth-child(3n) { opacity: 0.25; }
+
+/* ---- SERVICES ---- */
+.services { background: var(--navy); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 1200px; margin: 60px auto 0;
+}
+.service-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 48px 36px;
+  transition: all 0.35s;
+  position: relative; overflow: hidden;
+  cursor: default;
+}
+.service-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.35s;
+}
+.service-card:hover { background: rgba(201,168,76,0.06); transform: translateY(-4px); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 700;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 600;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.service-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; font-weight: 300; }
+.service-tag {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+  padding-bottom: 2px;
+}
+
+/* ---- HOW IT WORKS ---- */
+.how { background: var(--navy-mid); }
+.how-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+  max-width: 1200px; margin: 0 auto;
+}
+.how-steps { margin-top: 48px; }
+.how-step {
+  display: flex; gap: 28px;
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.how-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.step-circle {
+  width: 52px; height: 52px; min-width: 52px;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.step-body h4 {
+  font-size: 1rem; font-weight: 600;
+  color: var(--white);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.step-body p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; font-weight: 300; }
+.how-cta-box {
+  background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 48px 40px;
+  margin-top: 48px;
+  text-align: center;
+}
+.how-cta-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 400;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.how-cta-box p { font-size: 0.88rem; color: var(--text-light); margin-bottom: 28px; line-height: 1.65; }
+.how-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ---- CONSORTIUM ---- */
+.consortium { background: var(--navy); }
+.consortium-intro {
+  max-width: 700px;
+  margin-bottom: 64px;
+}
+.consortium-intro p { font-size: 1rem; color: var(--text-light); line-height: 1.8; font-weight: 300; }
+.expertise-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 1200px; margin: 0 auto;
+}
+.expertise-card {
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+}
+.expertise-card:hover {
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(201,168,76,0.04);
+}
+.expertise-icon { font-size: 2rem; margin-bottom: 16px; }
+.expertise-card h4 { font-size: 0.92rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+.expertise-card p { font-size: 0.78rem; color: var(--text-light); line-height: 1.6; }
+
+/* ---- JOIN (CTA SECTION) ---- */
+.join {
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.join-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  max-width: 1200px; margin: 0 auto;
+}
+.join-card {
+  padding: 72px 56px;
+  position: relative; overflow: hidden;
+  transition: all 0.35s;
+}
+.join-card:first-child {
+  background: rgba(201,168,76,0.05);
+  border-right: 1px solid rgba(201,168,76,0.15);
+}
+.join-card:last-child { background: rgba(255,255,255,0.02); }
+.join-card:hover { background: rgba(201,168,76,0.09); }
+.join-card-tag {
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.join-card-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.join-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem; font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.join-card h2 strong { font-weight: 700; color: var(--gold); }
+.join-card p {
+  font-size: 0.92rem; color: var(--text-light);
+  line-height: 1.75; font-weight: 300;
+  margin-bottom: 36px;
+  max-width: 380px;
+}
+.join-features { list-style: none; margin-bottom: 40px; }
+.join-features li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.85rem; color: var(--text-light);
+  margin-bottom: 12px;
+}
+.join-features li::before {
+  content: '';
+  width: 18px; height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.join-corner {
+  position: absolute; bottom: 0; right: 0;
+  width: 80px; height: 80px;
+  border-top: 2px solid rgba(201,168,76,0.15);
+  border-left: 2px solid rgba(201,168,76,0.15);
+}
+
+/* ---- TEAM ---- */
+.team { background: var(--navy-mid); }
+.team-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 900px; margin: 60px auto 0;
+}
+.team-card {
+  display: flex; gap: 28px;
+  padding: 36px;
+  border: 1px solid rgba(201,168,76,0.12);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.3s;
+}
+.team-card:hover { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.04); }
+.team-avatar {
+  width: 80px; height: 80px; min-width: 80px;
+  background: linear-gradient(135deg, var(--navy-light), var(--navy));
+  border: 2px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.team-info h4 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.team-role { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+.team-info p { font-size: 0.82rem; color: var(--text-light); line-height: 1.65; font-weight: 300; }
+
+/* ---- FOOTER ---- */
+footer {
+  background: #080F18;
+  padding: 72px 6% 36px;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 60px;
+}
+.footer-brand p {
+  font-size: 0.85rem; color: var(--text-muted);
+  line-height: 1.7; margin-top: 20px; max-width: 280px;
+}
+.footer-col h5 {
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.85rem; color: var(--text-muted);
+  text-decoration: none; margin-bottom: 12px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 28px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p { font-size: 0.78rem; color: var(--text-muted); }
+.gold-dot { color: var(--gold); }
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- SCROLL REVEAL ---- */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hero { padding-top: 100px; }
+  .hero-visual { display: none; }
+  .about-grid, .how-grid, .join-grid { grid-template-columns: 1fr; gap: 40px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .expertise-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .join-card { padding: 48px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-mark">AM</div>
+    <div class="logo-text-wrap">
+      <span class="logo-name">AMAKARI</span>
+      <span class="logo-sub">Consulting Firm</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#consortium">Consortium</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="client.html" class="nav-cta">Book a Consultation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Africa-Rooted · Globally Minded</span>
+    </div>
+    <h1>
+      Strategic Consulting
+      <strong>Built for Impact.</strong>
+    </h1>
+    <p>AMAKARI is a consulting firm that connects clients with a curated consortium of expert consultants — delivering strategy, feasibility, and growth solutions across healthcare, industry, and enterprise.</p>
+    <div class="hero-actions">
+      <a href="client.html" class="btn-gold">Book a Consultation →</a>
+      <a href="consultant.html" class="btn-ghost">Join as Consultant</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="gold-accent-box"></div>
+      <div class="stat-card reveal">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Healthcare Companies Advised</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Countries of Operation</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client-Centered Delivery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section-pad" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-tag reveal"><div class="tag-line"></div><span>Who We Are</span></div>
+      <h2 class="section-title reveal">Consulting that <strong>Moves Africa</strong> Forward</h2>
+      <p class="reveal">AMAKARI Consulting Firm delivers high-quality, strategic consulting services across healthcare, industrial development, and enterprise growth. We combine deep local understanding with globally benchmarked expertise.</p>
+      <p class="reveal">Our model is built around a consortium of specialists — seasoned consultants who bring precision, rigor, and commitment to every engagement.</p>
+      <div class="about-pillars reveal">
+        <div class="pillar">
+          <h4>Rigor</h4>
+          <p>Evidence-based analysis and structured methodologies.</p>
+        </div>
+        <div class="pillar">
+          <h4>Impact</h4>
+          <p>Deliverables built to be implemented, not shelved.</p>
+        </div>
+        <div class="pillar">
+          <h4>Partnership</h4>
+          <p>We walk with clients from strategy to execution.</p>
+        </div>
+        <div class="pillar">
+          <h4>Excellence</h4>
+          <p>Senior-led teams on every engagement.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-quote-box">
+        <blockquote>"Growth is an integral phase of the business cycle. We help organizations move beyond the status quo."</blockquote>
+        <cite>— AMAKARI Consulting Firm</cite>
+      </div>
+      <div class="african-pattern">
+        <div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div>
+        <div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div>
+        <div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div>
+        <div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div>
+        <div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div><div class="pattern-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section-pad" id="services">
+  <div class="section-tag reveal"><div class="tag-line"></div><span>What We Do</span></div>
+  <h2 class="section-title reveal">Our <strong>Core Services</strong></h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Feasibility Studies</h3>
+      <p>Comprehensive commercial and operational viability analysis. We quantify costs, returns, and risk exposure so decision-makers can act with confidence.</p>
+      <span class="service-tag">Healthcare · Industrial · Agribusiness</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3>Growth & Expansion Strategy</h3>
+      <p>From market entry to scale-up, we design data-backed growth plans with clear implementation roadmaps and financial projections.</p>
+      <span class="service-tag">Clinics · Enterprises · NGOs</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3>Implementation Roadmaps</h3>
+      <p>We translate strategy into action — defining sequences, timelines, accountabilities, and KPIs so execution happens on schedule.</p>
+      <span class="service-tag">Project Management · Advisory</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <h3>Financial Planning & Funding</h3>
+      <p>Capex/Opex modeling, funding landscape analysis, and strategic partnership mapping to ensure your project is bankable.</p>
+      <span class="service-tag">Investment · Grants · Partnerships</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <h3>Market Analysis</h3>
+      <p>Industry overviews, competitor intelligence, customer segmentation, and PESTEL analysis to position your organization for growth.</p>
+      <span class="service-tag">Research · Intelligence · Positioning</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <h3>Organizational Development</h3>
+      <p>HR strategy, governance structures, operational efficiency assessments, and capacity building programs for sustainable institutions.</p>
+      <span class="service-tag">HR · Governance · Systems</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how section-pad" id="how">
+  <div class="how-grid">
+    <div>
+      <div class="section-tag reveal"><div class="tag-line"></div><span>Our Process</span></div>
+      <h2 class="section-title reveal">A Structured Path <strong>to Results</strong></h2>
+      <div class="how-steps">
+        <div class="how-step reveal">
+          <div class="step-circle">1</div>
+          <div class="step-body">
+            <h4>Inception & Scoping</h4>
+            <p>We align on objectives, agree on workplans, sign agreements, and form a dedicated technical working group tailored to your engagement.</p>
+          </div>
+        </div>
+        <div class="how-step reveal">
+          <div class="step-circle">2</div>
+          <div class="step-body">
+            <h4>Exploration & Analysis</h4>
+            <p>Deep research, stakeholder engagements, focused group discussions, and gap identification to build a complete picture.</p>
+          </div>
+        </div>
+        <div class="how-step reveal">
+          <div class="step-circle">3</div>
+          <div class="step-body">
+            <h4>Synthesis & Reporting</h4>
+            <p>Findings are consolidated into a comprehensive, decision-ready report. Gate meetings ensure client alignment before finalization.</p>
+          </div>
+        </div>
+        <div class="how-step reveal">
+          <div class="step-circle">4</div>
+          <div class="step-body">
+            <h4>Translation & Support</h4>
+            <p>We support implementation — not just delivery. Ongoing consultations ensure the plan is operationalized and milestones are met.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="how-cta-box reveal">
+        <h3>Ready to start your engagement?</h3>
+        <p>Whether you're a client seeking expert guidance or a consultant wanting to join our growing network — begin here.</p>
+        <div class="how-cta-btns">
+          <a href="client.html" class="btn-gold">I'm a Client →</a>
+          <a href="consultant.html" class="btn-ghost">I'm a Consultant</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSORTIUM -->
+<section class="consortium section-pad" id="consortium">
+  <div class="section-tag reveal"><div class="tag-line"></div><span>Our Consortium</span></div>
+  <h2 class="section-title reveal">A Network of <strong>Expert Consultants</strong></h2>
+  <div class="consortium-intro reveal">
+    <p>AMAKARI operates through a curated consortium of specialists — senior professionals across healthcare, finance, strategy, engineering, and policy. Each engagement draws on the exact expertise your project requires, supervised by our project directors.</p>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">🏥</div>
+      <h4>Healthcare Strategy</h4>
+      <p>Clinic expansion, health system strengthening, mental health, surgical care</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">📊</div>
+      <h4>Financial Advisory</h4>
+      <p>Investment analysis, funding strategy, Capex/Opex modeling, health economics</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">🏭</div>
+      <h4>Industrial Development</h4>
+      <p>Manufacturing feasibility, supply chain, facility planning, equipment procurement</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">📋</div>
+      <h4>Project Management</h4>
+      <p>Roadmap design, stakeholder management, implementation support, M&E</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">🌍</div>
+      <h4>Policy & Regulatory</h4>
+      <p>PESTEL analysis, regulatory compliance, government relations, legal frameworks</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">📈</div>
+      <h4>Market Research</h4>
+      <p>Competitor intelligence, customer segmentation, go-to-market strategy</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">👥</div>
+      <h4>HR & Organizational Design</h4>
+      <p>Workforce planning, governance structures, capacity building, training</p>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">💡</div>
+      <h4>Innovation & Technology</h4>
+      <p>Digital health, IT systems, operational efficiency, digital transformation</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join section-pad" id="join">
+  <div style="text-align:center; margin-bottom: 64px;">
+    <div class="section-tag reveal" style="justify-content:center;"><div class="tag-line"></div><span>Get Involved</span></div>
+    <h2 class="section-title reveal" style="text-align:center;">Two Ways to <strong>Engage</strong></h2>
+  </div>
+  <div class="join-grid">
+    <div class="join-card reveal">
+      <div class="join-card-tag">For Organizations & Individuals</div>
+      <h2>I Need a <strong>Consultant</strong></h2>
+      <p>Tell us about your challenge. We'll match you with the right expert from our consortium and schedule a discovery meeting.</p>
+      <ul class="join-features">
+        <li>Matched with a specialist for your sector</li>
+        <li>Senior-led engagement from day one</li>
+        <li>Structured delivery with clear milestones</li>
+        <li>From feasibility to implementation support</li>
+      </ul>
+      <a href="client.html" class="btn-gold">Book a Meeting →</a>
+      <div class="join-corner"></div>
+    </div>
+    <div class="join-card reveal">
+      <div class="join-card-tag">For Professionals & Experts</div>
+      <h2>I Want to <strong>Consult</strong></h2>
+      <p>Join AMAKARI's growing consortium of expert consultants. Work on meaningful projects across Africa and beyond.</p>
+      <ul class="join-features">
+        <li>Access to high-impact client engagements</li>
+        <li>Collaborate with a multidisciplinary team</li>
+        <li>Flexible, project-based involvement</li>
+        <li>Build your portfolio across sectors</li>
+      </ul>
+      <a href="consultant.html" class="btn-ghost">Register as Consultant →</a>
+      <div class="join-corner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team section-pad" id="team">
+  <div class="section-tag reveal"><div class="tag-line"></div><span>Leadership</span></div>
+  <h2 class="section-title reveal">The <strong>Core Team</strong></h2>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">YH</div>
+      <div class="team-info">
+        <h4>Dr. Yonas G. Hagos</h4>
+        <div class="team-role">Project Director</div>
+        <p>Business consultant specializing in strategic management and organizational behavior. MD from St. Paul's Millennium Medical College, MSc Global Health Delivery (UGHE), MA Project Management (AAU). Consulted with 20+ healthcare companies.</p>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">AK</div>
+      <div class="team-info">
+        <h4>Dr. Abeba A. Kebede</h4>
+        <div class="team-role">Senior Strategic Management Expert</div>
+        <p>Medical doctor with MSc in Global Health Delivery. 5+ years leading healthcare quality improvement, research, and strategic partnerships. Overseas consultant for WHO-LSE Global Surgery Policy Unit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="pointer-events:none;">
+        <div class="logo-mark">AM</div>
+        <div class="logo-text-wrap">
+          <span class="logo-name">AMAKARI</span>
+          <span class="logo-sub">Consulting Firm</span>
+        </div>
+      </div>
+      <p>High-quality strategic consulting for healthcare, industrial development, and enterprise growth across Africa and beyond.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#services">Feasibility Studies</a>
+      <a href="#services">Growth Strategy</a>
+      <a href="#services">Financial Planning</a>
+      <a href="#services">Market Analysis</a>
+    </div>
+    <div class="footer-col">
+      <h5>Engage</h5>
+      <a href="client.html">Book a Meeting</a>
+      <a href="consultant.html">Join Consortium</a>
+      <a href="#team">Our Team</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="mailto:abebitaleka@gmail.com">abebitaleka@gmail.com</a>
+      <a href="#">Addis Ababa, Ethiopia</a>
+      <a href="#">Kigali, Rwanda</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AMAKARI Consulting Firm<span class="gold-dot"> · </span>All rights reserved.</p>
+    <p style="font-size:0.72rem; color: rgba(255,255,255,0.25);">Healthcare <span class="gold-dot">·</span> Industrial <span class="gold-dot">·</span> Enterprise</p>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
